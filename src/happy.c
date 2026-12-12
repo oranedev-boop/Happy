@@ -510,7 +510,7 @@ static int cmd_log(void)
         char path[MAX_PATH], line[1024], parent[128] = "-", message[1024] = "";
         char time_text[128];
         FILE *fp;
-        long timestamp = 0;
+        time_t timestamp = 0;
         if (snprintf(path, sizeof(path), "%s/%s", COMMIT_DIR, id) >=
             (int)sizeof(path))
             break;
@@ -519,10 +519,12 @@ static int cmd_log(void)
             break;
         while (fgets(line, sizeof(line), fp)) {
             if (strncmp(line, "parent=", 7) == 0) {
-                snprintf(parent, sizeof(parent), "%s", line + 7);
-                parent[strcspn(parent, "\r\n")] = '\0';
+                char *value = line + 7;
+                value[strcspn(value, "\r\n")] = '\0';
+                strncpy(parent, value, sizeof(parent) - 1);
+                parent[sizeof(parent) - 1] = '\0';
             } else if (strncmp(line, "time=", 5) == 0) {
-                timestamp = strtol(line + 5, NULL, 10);
+                timestamp = (time_t)strtoll(line + 5, NULL, 10);
             } else if (strncmp(line, "message=", 8) == 0) {
                 snprintf(message, sizeof(message), "%s", line + 8);
                 message[strcspn(message, "\r\n")] = '\0';
