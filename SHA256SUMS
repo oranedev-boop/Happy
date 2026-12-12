@@ -1,0 +1,5 @@
+42dd53ef03c12e2ed1399e51efd588884cb428ad0f69cd140add9cc61d07f915  /tmp/happy-release/happy-linux-armv7-glibc
+9e8d89e13f727c74728fdb0e2671211e5cc08349ceb8425bd4bb502ed18287e0  /tmp/happy-release/happy-linux-amd64-musl
+ec3c0e15c398254765abd01d2eed9a62070473d1ccbf7c09ef40c3574bc670c3  /tmp/happy-release/happy-linux-amd64-glibc
+f23061b8df0108535d21cf64d534686dbc9168d80116a15d80ee401b64edc7f6  /tmp/happy-release/happy-linux-386-glibc
+f965e1bd511e2e1eae783656279a53af392a1c781d837eb0066a5a21f0990bf7  /tmp/happy-release/happy-linux-arm64-glibc
